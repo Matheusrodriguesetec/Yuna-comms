@@ -102,7 +102,7 @@ function updatePreviewPlaceholder(){
 function calculate(){
   const base=PRICES[state.style][state.size];
   const color=PRICES.color[state.color], bg=PRICES.bg[state.bg];
-  const extras=Math.max(0,Math.min(5,Number($("extras").value)||0));
+  const extras=Math.max(0,Math.min(30,Number($("extras").value)||0));
   const extra=Math.ceil(base*PRICES.extraCharacterRate*extras);
   const total=base+color+bg+extra;
   $("price").textContent=brl(total);
@@ -119,7 +119,10 @@ document.querySelectorAll(".choices").forEach(group=>{
     btn.classList.add("selected");state[group.dataset.group]=btn.dataset.value;calculate();
   });
 });
-$("extras").addEventListener("input",calculate);
+$("extras").addEventListener("input",()=>{
+  if(Number($("extras").value)>30) $("extras").value=30;
+  calculate();
+});
 $("resetCalc").addEventListener("click",()=>{
   Object.assign(state,{style:"sketch",size:"head",color:"none",bg:"none"});
   document.querySelectorAll(".choices").forEach(g=>g.querySelectorAll(".choice").forEach(b=>b.classList.toggle("selected",b.dataset.value===state[g.dataset.group])));
