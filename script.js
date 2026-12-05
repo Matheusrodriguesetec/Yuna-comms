@@ -3,7 +3,7 @@ const PRICES = {
   lineart: { head: 20, half: 30, full: 35 },
   color: { none: 0, bw: 5, color: 12 },
   bg: { none: 0, simple: 10, detailed: 28 },
-  extraCharacterRate: 0.25
+  extraCharacterRate: 0.30
 };
 const state = {style:"sketch",size:"head",color:"none",bg:"none"};
 const labels = {
